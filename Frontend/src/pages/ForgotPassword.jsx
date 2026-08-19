@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Mail, ArrowLeft, Loader2, LockKeyhole } from "lucide-react";
+import { Mail, ArrowLeft, Loader2, LockKeyhole, KeyRound } from "lucide-react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
@@ -98,7 +98,9 @@ const ForgotPassword = () => {
                   Sending...
                 </>
               ) : (
-                "Send Verification Code"
+                <>
+                <KeyRound size={20}/>
+                Send Verification Code</>
               )}
             </button>
           </form>

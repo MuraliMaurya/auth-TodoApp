@@ -4,14 +4,20 @@ import './index.css'
 import App from './App.jsx'
 import {BrowserRouter} from 'react-router-dom'
 import { UserProvider } from './context/UserContext.jsx'
-
-createRoot(document.getElementById('root')).render(
+import { Toaster } from "react-hot-toast";
+createRoot(document.getElementById("root")).render(
   <StrictMode>
     <UserProvider>
-    <BrowserRouter>
-    <App />
-
-    </BrowserRouter>
+      <BrowserRouter>
+        <App />
+        <Toaster
+          position="top-right"
+          reverseOrder={false}
+          toastOptions={{
+            duration: 3000,
+          }}
+        />
+      </BrowserRouter>
     </UserProvider>
   </StrictMode>,
-)
+);

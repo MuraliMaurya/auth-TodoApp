@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ArrowLeft, Loader2, Mail, Send } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import toast from "react-hot-toast";
 
 const VerifyEmail = () => {
   const navigate = useNavigate();
@@ -22,11 +23,11 @@ const VerifyEmail = () => {
         email,
       });
 
-      alert(res.data.message);
+      toast(res.data.message);
       sessionStorage.setItem("VerifyEmail", email);
       navigate("/verifyOTP");
     } catch (error) {
-      alert(error.response.data.message);
+      toast(error.response.data.message);
     } finally {
       setLoading(false);
     }

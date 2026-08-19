@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { Eye, EyeOff, LockKeyhole, Loader2, Check, X } from "lucide-react";
+import { Eye, EyeOff, LockKeyhole, Loader2, Check, X, PinIcon, KeyRound } from "lucide-react";
 import axios from "axios";
 
 const ResetPassword = () => {
@@ -170,7 +170,10 @@ const ResetPassword = () => {
                   Updating Password...
                 </>
               ) : (
-                "Update Password"
+                <>
+                  <KeyRound  size={20} />
+                  Update Password
+                </>
               )}
             </button>
           </form>

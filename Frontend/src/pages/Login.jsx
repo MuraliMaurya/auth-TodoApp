@@ -1,18 +1,20 @@
 import { useState } from "react";
-import { Eye, EyeOff, ListTodo, LockKeyhole, Mail } from "lucide-react";
+import { Eye, EyeOff, ListTodo, LockKeyhole, Mail ,Loader2, LogIn} from "lucide-react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { getData } from "../context/UserContext";
-
+import toast, { Toaster } from "react-hot-toast";
 const Login = () => {
   const { user, setUser } = getData();
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [loading,setLoading]=useState(false)
 
   const handelSubmit = async (e) => {
     e.preventDefault();
+    setLoading(true)
     try {
       const res = await axios.post(
         "http://localhost:3000/api/login",
@@ -25,12 +27,14 @@ const Login = () => {
         },
       );
 
-      alert(res.data.message);
+      toast(res.data.message);
       localStorage.setItem('token',res.data.accessToken)
       setUser(res.data.user);
       navigate("/");
     } catch (error) {
-      alert(error.response.data.message);
+      toast(error.response.data.message);
+    }finally{
+      setLoading(false)
     }
   };
 
@@ -152,9 +156,20 @@ const Login = () => {
               {/* Login Button */}
               <button
                 type="submit"
-                className="w-full rounded-xl bg-blue-600 py-3.5 text-sm font-semibold text-white transition hover:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/40 active:scale-[0.99]"
+                disabled={loading}
+                className="w-full rounded-xl items-center justify-center gap-3 flex bg-blue-600 py-3.5 text-sm font-semibold text-white transition hover:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/40 active:scale-[0.99]"
               >
-                Sign in
+                {loading ? (
+                  <>
+                    <Loader2 size={18} className="animate-spin" />
+                    Login...
+                  </>
+                ) : (
+                  <>
+                    <LogIn size={18} />
+                    Login
+                  </>
+                )}
               </button>
             </form>
 
